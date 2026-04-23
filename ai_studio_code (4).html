@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annoy Debnath | Futuristic Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --accent: #00f2ff; 
+            --accent-glow: rgba(0, 242, 255, 0.5);
+            --bg: #030305;
+            --text: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(141, 0, 255, 0.05) 0%, transparent 40%);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+/* Animated Background Particles Effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Top Contact Bar */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background: rgba(3, 3, 5, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            z-index: 1000;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .top-nav a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-nav a:hover {
+            text-shadow: 0 0 10px var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
+        }
+
+        section {
+            padding: 100px 12%;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: var(--accent);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: inline-block;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 80px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .hero-text span {
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .hero-image {
+            width: 400px;
+            height: 400px;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 30px var(--accent-glow));
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: rgba(0, 242, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Fixed Contact Button (LinkedIn) */
+        .contact-me-fab {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: var(--accent);
+            color: #000;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 0 25px var(--accent-glow);
+            z-index: 9999;
+            transition: 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-me-fab:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 0 45px var(--accent);
+        }
+
+        /* CV Text Styles */
+        .title { color: var(--accent); font-weight: 600; font-size: 1.2rem; }
+        .subtitle { opacity: 0.7; font-size: 0.9rem; margin-bottom: 10px; display: block; }
+        .details-list { list-style: none; margin-top: 10px; }
+        .details-list li { margin-bottom: 8px; position: relative; padding-left: 20px; }
+        .details-list li::before { content: '>'; position: absolute; left: 0; color: var(--accent); font-family: 'Orbitron'; }
+
+        @media (max-width: 992px) {
+            .hero { flex-direction: column-reverse; text-align: center; justify-content: center; }
+            .hero-image { width: 300px; height: 300px; }
+            .top-nav { flex-direction: column; height: auto; padding: 15px; gap: 5px; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP CONTACT BAR -->
+    <nav class="top-nav">
+        <a href="tel:+8801705993490"><i class="fas fa-phone"></i> +8801705993490</a>
+        <a href="mailto:annoydebnath11@gmail.com"><i class="fas fa-envelope"></i> annoydebnath11@gmail.com</a>
+        <a href="https://www.linkedin.com/in/annoy-debnath/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </nav>
+
+    <!-- CONTACT ME BUTTON (LINKEDIN) -->
+    <a href="https://www.linkedin.com/in/annoy-debnath/" target="_blank" class="contact-me-fab">
+        <i class="fab fa-linkedin"></i> CONTACT ME
+    </a>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text" data-aos="fade-right">
+            <p style="letter-spacing: 8px; font-size: 0.8rem; margin-bottom: 10px;">Textile Engineer and Entrepreneur</p>
+            <h1>Annoy <br><span>Debnath</span></h1>
+            <p style="max-width: 550px; font-weight: 300;">
+                Textile Engineering Graduate specializing in Management. Driving innovation through circular economy, sustainable manufacturing, and advanced data analytics.
+            </p>
+        </div>
+        <div class="hero-image" data-aos="zoom-in" data-aos-delay="200">
+            <img src="annoydeb.jpg" alt="Annoy Debnath">
+        </div>
+    </section>
+
+    <!-- OBJECTIVES -->
+    <section>
+        <h2 data-aos="fade-up">Objective</h2>
+        <div class="glass-card" data-aos="fade-up">
+            <p>Proactive and motivated fresh textile engineering graduate seeking an opportunity to apply technical knowledge, analytical skills, and passion for innovation in textile. Eager to contribute to product development and sustainable manufacturing.</p>
+        </div>
+    </section>
+
+    <!-- ACADEMIC QUALIFICATIONS -->
+    <section>
+        <h2 data-aos="fade-up">Education</h2>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">B.Sc. in Textile Engineering</span>
+            <span class="subtitle">Bangladesh University of Textiles (BUTEX) | April 2026</span>
+            <p>Specialization: Textile Engineering Management | <strong>CGPA: 3.72 / 4.00</strong></p>
+        </div>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Higher Secondary Certificate</span>
+            <span class="subtitle">Dhaka Residential Model College | 2020</span>
+            <p>GPA: 5.00 / 5.00</p>
+        </div>
+
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Secondary School Certificate</span>
+            <span class="subtitle">Police Lines School and College, Kushtia | 2018</span>
+            <p>GPA: 5.00 / 5.00</p>
+        </div>
+
+
+    </section>
+
+    <!-- PROJECTS -->
+    <section>
+        <h2 data-aos="fade-up">Key Projects</h2>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Circular Economy & Green Merchandising</span>
+            <ul class="details-list">
+                <li>MCDM-based Advanced Data Analysis identifying GM challenges.</li>
+                <li>Automated Excel model saving 80% data processing time.</li>
+                <li>Utilized fuzzy SWARA and WASPAS methods for strategic ranking.</li>
+            </ul>
+        </div>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Eco-friendly Footwear (Water Hyacinth)</span>
+            <ul class="details-list">
+                <li>Developed Bangladesh’s first denim & water hyacinth footwear.</li>
+                <li>Designed using Adobe Illustrator with circular fashion concepts.</li>
+                <li>Achieved natural degradation within 4-6 months.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+    <section>
+        <h2 data-aos="fade-up">Experience</h2>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Intern | Square Denims Ltd. (GU)</span>
+            <span class="subtitle">08/2025 - 10/2025</span>
+            <ul class="details-list">
+                <li>Managed T&A calendars, sampling, and production coordination.</li>
+                <li>Conducted time studies and line balancing for IE decision-making.</li>
+                <li>Gained end-to-end exposure from cutting to finishing operations.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- EXTRA-CURRICULAR -->
+    <section>
+        <h2 data-aos="fade-up">Leadership</h2>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Lead Organizer | TEDxBUTEX</span>
+            <p>Leading cross-functional teams for curation and event execution.</p>
+        </div>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Co-Founder | Science Bee</span>
+            <p>Scaling a digital platform to 1M+ users and managing a 30-member team.</p>
+        </div>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Vice-President (Admin & Creative Affairs) | BUTEX Business Club</span>
+            <p>Managed branding, promotions, and creative direction to enhance event reach and engagement</p>
+        </div>
+        <div class="glass-card" data-aos="fade-up">
+            <span class="title">Freelance Writer</span>
+            <p>Published 15+ articles in Prothom Alo, Biggyan Chinta, Science Bee Blog, Protidiner Songbad, etc.</p>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section>
+        <h2 data-aos="fade-up">Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item" data-aos="flip-left" data-aos-delay="50">TQM</div>
+            <div class="skill-item" data-aos="flip-left" data-aos-delay="100">Lean Mfg</div>
+            <div class="skill-item" data-aos="flip-left" data-aos-delay="150">Six Sigma</div>
+            <div class="skill-item" data-aos="flip-left" data-aos-delay="200">Advanced Excel</div>
+            <div class="skill-item" data-aos="flip-left" data-aos-delay="250">Adobe Illustrator</div>
+            <div class="skill-item" data-aos="flip-left" data-aos-delay="300">Data Analysis</div>
+            <div class="skill-item" data-aos="flip-left" data-aos-delay="350">Negotiation</div>
+            <div class="skill-item" data-aos="flip-left" data-aos-delay="400">Leadership</div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section>
+        <h2 data-aos="fade-up">Achievements</h2>
+        <div class="glass-card" data-aos="fade-right">
+            <ul class="details-list">
+                <li>3rd Rank Holder & Dean’s List Awardee.</li>
+                <li>Winner, Simcubator Bangladesh Challenge 2024 (St. Gallen, Switzerland).</li>
+                <li>Selected for UNDP Springboard Program 2024</li>
+<li>Finalist, Roundtable Global Youth Award 2023</li>
+<li>Graduated from the Orange Corners Bangladesh Program (1st batch)</li>
+
+            </ul>
+        </div>
+    </section>
+
+<!-- Certifications -->
+    <section>
+        <h2 data-aos="fade-up">Certifications</h2>
+        <div class="glass-card" data-aos="fade-right">
+            <ul class="details-list">
+                <li>Aspire Leaders Program by Aspire Institute, founded by the professors of Harvard Business School</li>
+                <li>Lean Six Sigma White Belt from Council for Six Sigma</li>
+                <li>Email Writing by HP Life and BYLCX</li>
+<li>Customer Relationship Management by HP Life</li>
+
+            </ul>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 60px; border-top: 1px solid var(--glass-border); opacity: 0.6;">
+        <p>© 2025 Annoy Debnath. Engineering the Future.</p>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: false,
+            mirror: true
+        });
+    </script>
+</body>
+</html>
